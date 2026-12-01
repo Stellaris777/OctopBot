@@ -12,6 +12,13 @@ import type {
 
 export interface HistoryQuery {
   limit?: number;
+  /**
+   * Rows to skip from the newest end. The server pages newest-first
+   * (`ORDER BY seq DESC LIMIT ? OFFSET ?` then reversed), so walking
+   * backwards through a thread means asking for `offset = rows loaded so far`.
+   */
+  offset?: number;
+  /** Legacy cursor field — the server currently always returns `null`. */
   cursor?: string;
 }
 
@@ -104,6 +111,9 @@ export class ThreadsApi {
     const params = new URLSearchParams();
     if (query.limit !== undefined) {
       params.set('limit', String(query.limit));
+    }
+    if (query.offset !== undefined) {
+      params.set('offset', String(query.offset));
     }
     if (query.cursor !== undefined) {
       params.set('cursor', query.cursor);
