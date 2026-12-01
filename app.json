@@ -113,8 +113,7 @@
       "expo-notifications",
       "expo-secure-store",
       "expo-status-bar",
-      "expo-web-browser",
-      "./plugins/with-uses-cleartext-traffic"
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true,

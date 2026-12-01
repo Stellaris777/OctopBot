@@ -162,6 +162,8 @@ export interface HistoryPage {
   thread_id: string;
   messages: HistoryMessage[];
   has_more: boolean;
+  /** Echo of the requested offset; absent on older servers. */
+  offset?: number;
   next_cursor: string | null;
   turn_active: boolean;
   hitl_pending: boolean;
