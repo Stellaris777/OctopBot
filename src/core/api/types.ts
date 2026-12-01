@@ -162,6 +162,8 @@ export interface HistoryPage {
   thread_id: string;
   messages: HistoryMessage[];
   has_more: boolean;
+  /** Echo of the requested offset; absent on older servers. */
+  offset?: number;
   next_cursor: string | null;
   turn_active: boolean;
   hitl_pending: boolean;
@@ -267,7 +269,7 @@ export type ServerFrame =
   | { type: 'state_update'; node: string; thread_id?: string }
   | {
       type: 'hitl_required';
-      request: { pending_id: string; [key: string]: unknown };
+      request: HitlRequest;
       thread_id?: string;
     }
   | {
