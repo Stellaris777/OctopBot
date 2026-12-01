@@ -269,7 +269,7 @@ export type ServerFrame =
   | { type: 'state_update'; node: string; thread_id?: string }
   | {
       type: 'hitl_required';
-      request: HitlRequest;
+      request: { pending_id: string; [key: string]: unknown };
       thread_id?: string;
     }
   | {
